@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>1718192010–1461533</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f7efe5; /* Нежно-бежевый фон */
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    /* Снегопад из конвертиков */
+    #snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .envelope {
+      position: absolute;
+      top: -40px;
+      user-select: none;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Контейнеры страниц */
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px;
+      max-width: 540px;
+      width: 92%;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    /* Код в кавычках на 1-й странице */
+    .quote-text {
+      font-size: 1.55rem;
+      letter-spacing: 1px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #2c2c2c;
+      word-break: break-word;
+    }
+
+    /* Синяя кнопка ЖМИ */
+    .blue-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 15px 45px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .blue-btn:hover {
+      background-color: #1d4ed8;
+      transform: scale(1.04);
+    }
+
+    .blue-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Игра Змейка */
+    .game-header {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    canvas {
+      background-color: #efe3d3;
+      border-radius: 16px;
+      border: 3px solid #dccab4;
+      max-width: 100%;
+    }
+
+    /* Кнопки управления для телефона */
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, 55px);
+      grid-template-rows: repeat(2, 55px);
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .ctrl-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .ctrl-btn:active {
+      background-color: #1d4ed8;
+    }
+
+    /* Финальный текст */
+    .final-icon {
+      font-size: 3.2rem;
+      margin-bottom: 15px;
+    }
+
+    .final-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      text-align: left;
+      color: #222;
+      max-height: 65vh;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .final-text p {
+      margin-bottom: 14px;
+    }
+
+    .final-text p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Фон со снегопадом из писем -->
+  <div id="snow-container"></div>
+
+  <!-- СТРАНИЦА 1: Код -->
+  <div id="page1" class="page active">
+    <p class="quote-text">
+      "1718192010–1461533"
+    </p>
+    <button class="blue-btn" onclick="startGame()">Жми</button>
+  </div>
+
+  <!-- СТРАНИЦА 2: Мини-игра Змейка -->
+  <div id="page2" class="page">
+    <div class="game-header" id="score-text">Собрано точек: 0 / 5</div>
+    <canvas id="gameCanvas" width="320" height="320"></canvas>
+
+    <!-- Кнопки для телефона -->
+    <div class="controls">
+      <div></div>
+      <button class="ctrl-btn" onclick="changeDir('UP')">⬆️</button>
+      <div></div>
+      <button class="ctrl-btn" onclick="changeDir('LEFT')">⬅️</button>
+      <button class="ctrl-btn" onclick="changeDir('DOWN')">⬇️</button>
+      <button class="ctrl-btn" onclick="changeDir('RIGHT')">➡️</button>
+    </div>
+  </div>
+
+  <!-- СТРАНИЦА 3: Финальная открытка -->
+  <div id="page3" class="page">
+    <div class="final-icon">💌</div>
+    <div class="final-text">
+      <p>Привет, Полина, короче, извини меня за такое поведение. Всё так запутанно, что мне трудно что-то из этого извлечь. Я понял, что поступаю не как верующий человек, так что хочу хотя бы, чтобы мы здоровались. Ну, у тебя там свои друзья, это понятно, мешать не хочу, просто здороваться будем, ну и если будут духовные вопросы, как бы я беру на себя ответственность стараться помочь тебе в этом, потому что здесь, в посёлке, я не думаю, что тебе есть к кому ещё обратиться. У меня очень трудный период: сначала та дрисня с Майном (дело не в Майне), потом пробники, потом 1 000 000 дел и сейчас ещё и ремонт, временами я честно не замечал тебя и, может, поэтому не здоровался, не знаю, но, честно, как-то пару дней я старался не пересекаться с тобой, но потом, когда хотел к вам подойти поздороваться, вы просто ушли и пропали, и сегодня (25.11.26) я шёл прямо на тебя и демонстративно не поздоровался, чтобы наконец понять, что происходит.</p>
+      <p>В итоге прошу прощения за свое поведение, оправдания мне нет, но нужно жить в дружбе, и я к этому стремлюсь.</p>
+      <p>P.S. Пишу в пятницу и хочу сказать что печень очень воняла на всю столовую.<br>
+      А еще да, мне делать нечего так что пишу тебе змейку просто что бы было прикольно.</p>
+    </div>
+  </div>
+
+  <script>
+    /* --- Снегопад из смайликов почты --- */
+    const snowContainer = document.getElementById('snow-container');
+    const mailIcons = ['💌', '✉️', '📩', '📨'];
+
+    function createMailFlake() {
+      const flake = document.createElement('div');
+      flake.classList.add('envelope');
+      flake.innerText = mailIcons[Math.floor(Math.random() * mailIcons.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 14 + 16) + 'px';
+      flake.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      snowContainer.appendChild(flake);
+
+      setTimeout(() => {
+        flake.remove();
+      }, 8000);
+    }
+    setInterval(createMailFlake, 350);
+
+    /* --- Переключение страниц --- */
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    /* --- Логика кругленькой змейки --- */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const grid = 20;
+    const tileCount = canvas.width / grid;
+
+    let snake = [];
+    let dx = 1;
+    let dy = 0;
+    let nextDx = 1;
+    let nextDy = 0;
+    let food = { x: 10, y: 10 };
+    let score = 0;
+    let isLetterActive = false;
+    let gameLoop;
+
+    function startGame() {
+      showPage('page2');
+      resetSnake();
+      clearInterval(gameLoop);
+      gameLoop = setInterval(updateGame, 160);
+    }
+
+    function resetSnake() {
+      snake = [
+        { x: 5, y: 8 },
+        { x: 4, y: 8 },
+        { x: 3, y: 8 }
+      ];
+      dx = 1; dy = 0;
+      nextDx = 1; nextDy = 0;
+      score = 0;
+      isLetterActive = false;
+      updateScoreLabel();
+      spawnFood();
+    }
+
+    function updateScoreLabel() {
+      const label = document.getElementById('score-text');
+      if (isLetterActive) {
+        label.innerText = 'Появилось письмо! Съешь его 💌';
+        label.style.color = '#d9381e';
+      } else {
+        label.innerText = `Собрано точек: ${score} / 5`;
+        label.style.color = '#333';
+      }
+    }
+
+    function spawnFood() {
+      food = {
+        x: Math.floor(Math.random() * tileCount),
+        y: Math.floor(Math.random() * tileCount)
+      };
+      if (snake.some(part => part.x === food.x && part.y === food.y)) {
+        spawnFood();
+      }
+    }
+
+    function updateGame() {
+      dx = nextDx;
+      dy = nextDy;
+
+      const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+      if (head.x < 0) head.x = tileCount - 1;
+      if (head.x >= tileCount) head.x = 0;
+      if (head.y < 0) head.y = tileCount - 1;
+      if (head.y >= tileCount) head.y = 0;
+
+      if (snake.some(part => part.x === head.x && part.y === head.y)) {
+        resetSnake();
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        if (isLetterActive) {
+          clearInterval(gameLoop);
+          showPage('page3');
+          return;
+        }
+        score++;
+        if (score >= 5) {
+          isLetterActive = true;
+        }
+        updateScoreLabel();
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      drawGame();
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (isLetterActive) {
+        ctx.font = '26px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('💌', food.x * grid + grid / 2, food.y * grid + grid / 2 + 2);
+      } else {
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath();
+        ctx.arc(food.x * grid + grid / 2, food.y * grid + grid / 2, grid / 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      snake.forEach((part, index) => {
+        ctx.fillStyle = index === 0 ? '#1d4ed8' : '#3b82f6';
+        ctx.beginPath();
+        const radius = index === 0 ? grid / 1.9 : grid / 2.1;
+        ctx.arc(part.x * grid + grid / 2, part.y * grid + grid / 2, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (index === 0) {
